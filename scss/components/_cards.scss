@@ -1,0 +1,28 @@
+@use "../abstracts" as *;
+
+// Tarjetas con enlace (home, cursos y blog). El foco sigue al enlace interior.
+main article:has(a) {
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  background: $color-surface;
+  box-shadow: $shadow-card;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    border-color: $color-brand;
+    background: $color-surface;
+  }
+
+  &:focus-within:has(:focus-visible) {
+    @include focus-ring;
+  }
+
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}

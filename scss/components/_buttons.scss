@@ -1,0 +1,28 @@
+@use "../abstracts" as *;
+
+button {
+  @include button-solid;
+}
+
+// "Empieza tu curso" es un enlace, no un botón. Se pinta igual sin cambiar la etiqueta.
+main > section > a[href="registro.html"] {
+  @include button-solid;
+  margin-top: $space-lg;
+}
+
+// Vuelta al listado desde un artículo o un máster.
+main > a[href="blog.html"],
+main > a[href="cursos.html"] {
+  display: inline-block;
+  margin-bottom: $space-lg;
+  font-weight: $font-weight-bold;
+  text-decoration: none;
+
+  &::before {
+    content: "←\00a0";
+  }
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

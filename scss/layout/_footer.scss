@@ -1,0 +1,131 @@
+@use "../abstracts" as *;
+
+footer {
+  background: $color-footer;
+  border-top: 1px solid $color-border;
+  color: $color-ink;
+
+  section {
+    @include page-shell;
+    padding-block: $space-xl;
+  }
+
+  section + section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $space-sm;
+    margin-top: 0;
+    padding-block: $space-lg;
+    border-top: 1px solid #000;
+  }
+
+  section:first-of-type {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $space-xl;
+  }
+
+  h2 {
+    margin: 0 0 $space-md;
+    font-size: $font-size-sm;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  nav ul {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2xs;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  nav[aria-label="Redes sociales"] ul {
+    flex-direction: row;
+    gap: $space-sm;
+  }
+
+  a {
+    color: $color-ink;
+    font-size: $font-size-sm;
+    text-decoration: none;
+
+    &:hover {
+      color: $color-link-hover;
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  nav li a {
+    display: inline-flex;
+    align-items: center;
+    padding-block: $space-2xs;
+  }
+
+  nav[aria-label="Redes sociales"] a {
+    justify-content: center;
+    min-width: $tap-target;
+    min-height: $tap-target;
+    padding: 0;
+    border-radius: 50%;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: $color-brand;
+      text-decoration: none;
+    }
+
+    img {
+      transition: filter 0.2s ease;
+    }
+
+    &:hover img {
+      filter: brightness(0) invert(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+
+      img {
+        transition: none;
+      }
+    }
+  }
+
+  img {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  p {
+    margin: 0;
+    font-size: $font-size-sm;
+  }
+
+  @include respond-to("tablet") {
+    section:first-of-type {
+      flex-direction: row;
+      align-items: flex-start;
+      justify-content: flex-start;
+      gap: $space-2xl;
+    }
+
+    nav[aria-label="Másteres"] {
+      margin-left: auto;
+    }
+
+    section + section {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+}

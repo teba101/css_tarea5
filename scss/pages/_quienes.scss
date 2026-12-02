@@ -1,0 +1,20 @@
+@use "../abstracts" as *;
+
+// La foto de grupo lleva los nombres en píxeles transparentes.
+// Solo esta página combina ese pie de foto con retratos en la siguiente sección.
+main:has(> section:nth-child(2) > article > figure) > section:first-child > figure:has(figcaption) {
+  padding: $space-md;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  background: $color-surface;
+  box-shadow: $shadow-card;
+
+  img {
+    width: 100%;
+    background: $color-surface;
+  }
+
+  figcaption {
+    color: $color-muted;
+  }
+}

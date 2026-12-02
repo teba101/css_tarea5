@@ -1,0 +1,96 @@
+@use "../abstracts" as *;
+
+// cursos.html es la única vista cuyo primer bloque del main
+// contiene directamente las tarjetas de máster.
+main > section:first-child:has(> article) {
+  display: grid;
+  gap: $space-xl;
+  align-items: start;
+
+  > h1 {
+    margin-bottom: 0;
+  }
+
+  > h1 + article {
+    margin-top: 0;
+  }
+
+  > article {
+    display: flex;
+    flex-direction: column;
+    gap: $space-lg;
+    min-width: 0;
+    padding: $space-md;
+    border: 1px solid $color-border;
+    border-radius: $radius-lg;
+    background: $color-surface;
+    box-shadow: $shadow-card;
+
+    figure {
+      margin: 0;
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+      border-radius: $radius;
+    }
+
+    a {
+      margin-top: 0;
+      text-decoration: none;
+    }
+
+    h2,
+    p {
+      margin: 0;
+    }
+
+    & + article {
+      margin-top: 0;
+    }
+
+    &:hover {
+      border-color: $color-brand;
+      background-color: $color-surface;
+    }
+
+    &:focus-within:has(:focus-visible) {
+      background-color: $color-surface;
+      @include focus-ring;
+    }
+  }
+
+  @include respond-to("tablet") {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    > h1 {
+      flex: 1 0 100%;
+    }
+
+    > article {
+      flex: 0 1 calc((100% - #{$space-xl}) / 2);
+      max-width: 26rem;
+      margin-inline: 0;
+      padding: $space-lg;
+    }
+  }
+}
+
+// Foto principal de cada máster (las páginas con «Volver a cursos»).
+main > a[href="cursos.html"] + section > figure {
+  padding: $space-md;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  background: $color-surface;
+  box-shadow: $shadow-card;
+
+  img {
+    width: 100%;
+    height: auto;
+    background: $color-surface;
+    border-radius: $radius;
+  }
+}

@@ -1,0 +1,69 @@
+@use "sass:map";
+@use "sass:meta";
+@use "variables" as var;
+
+/// Aplica estilos desde un breakpoint hacia arriba (mobile first).
+/// Soporta tanto claves del mapa de variables como valores directos (px/rem).
+/// @param {String|Number} $breakpoint - Clave ('tablet', 'desktop') o valor (900px).
+@mixin respond-to($breakpoint) {
+  // Opción 1: Si pasas una clave que existe en el mapa de variables
+  @if map.has-key(var.$breakpoints, $breakpoint) {
+    @media (min-width: map.get(var.$breakpoints, $breakpoint)) {
+      @content;
+    }
+  } 
+  // Opción 2: Si pasas directamente un valor numérico (ej: 850px)
+  @else if meta.type-of($breakpoint) == number {
+    @media (min-width: $breakpoint) {
+      @content;
+    }
+  } 
+  // Si no es ninguna de las dos cosas, lanzamos un error descriptivo
+  @else {
+    @error "El breakpoint `#{$breakpoint}` no es válido. Usa una clave del mapa (#{map.keys(var.$breakpoints)}) o un valor numérico en px/rem.";
+  }
+}
+
+/// Ancho de página compartido por main, cabecera y pie.
+@mixin page-shell {
+  width: 100%;
+  max-width: var.$content-max;
+  margin-inline: auto;
+  padding-inline: var.$space-md;
+
+  @include respond-to("tablet") {
+    padding-inline: var.$space-lg;
+  }
+}
+
+/// Anillo de foco visible, el mismo en enlaces y botones.
+@mixin focus-ring {
+  outline: 2px solid var.$color-brand;
+  outline-offset: 3px;
+}
+
+/// Aspecto de botón para <button> y para el enlace de alta a un máster.
+@mixin button-solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var.$tap-target;
+  padding: var.$space-sm var.$space-lg;
+  border: 0;
+  border-radius: var.$radius;
+  background: var.$color-brand;
+  color: var.$color-on-brand;
+  font-weight: var.$font-weight-bold;
+  line-height: var.$line-height-heading;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    background: var.$color-brand-dark;
+    color: var.$color-on-brand;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}

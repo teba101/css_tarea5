@@ -1,0 +1,245 @@
+@use "../abstracts" as *;
+
+html {
+  overflow-x: clip;
+}
+
+body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  overflow: clip;
+  background-color: $color-grid;
+  color: $color-on-grid;
+
+  // Plano en perspectiva, limitado al alto real de la página.
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    inset: 0;
+    width: 180%;
+    left: -40%;
+    background-image:
+      linear-gradient(to right, transparent, $color-grid-line 1px, transparent 2px),
+      linear-gradient(to bottom, transparent, $color-grid-line 1px, transparent 2px);
+    background-size: 4.5rem 4.5rem;
+    transform-origin: center top;
+    transform: perspective(90rem) rotateX(24deg);
+    filter: blur(0.45px);
+  }
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-body;
+}
+
+main {
+  @include page-shell;
+  flex: 1 0 auto;
+  min-width: 0;
+  padding-block: $space-xl;
+  background: transparent;
+}
+
+section + section {
+  margin-top: $space-2xl;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid $color-line;
+}
+
+a {
+  color: $color-link-on-grid;
+  text-underline-offset: 0.15em;
+
+  &:hover {
+    color: $color-on-grid;
+    text-decoration-thickness: 2px;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+p {
+  max-width: 70ch;
+}
+
+p + p {
+  margin-top: $space-md;
+}
+
+main :where(ul, ol) {
+  margin-top: $space-sm;
+  padding-left: $space-lg;
+}
+
+main li + li {
+  margin-top: $space-xs;
+}
+
+figure {
+  margin: 0;
+}
+
+// El texto que sigue (o precede) a una foto necesita aire.
+// Las tarjetas con gap anulan este margen y usan el suyo.
+main :is(figure, picture) + :is(h1, h2, h3, p, a),
+main :is(h1, h2, h3) + :is(figure, picture),
+main :is(h1, h2, h3) + article {
+  margin-top: $space-xl;
+}
+
+main :is(figure, picture) + a {
+  display: block;
+}
+
+main article :is(a, h2, h3) + p {
+  margin-top: $space-md;
+}
+
+main article + article {
+  margin-top: $space-2xl;
+}
+
+main article {
+  width: 100%;
+  max-width: calc(100% - #{$space-xl});
+  margin-inline: auto;
+  padding: $space-md;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  background: $color-surface;
+  box-shadow: $shadow-card;
+  color: $color-ink;
+
+  a {
+    color: $color-link;
+
+    &:hover {
+      color: $color-link-hover;
+    }
+  }
+
+  // En laptop una tarjeta suelta no necesita todo el ancho de la página.
+  @include respond-to("tablet") {
+    max-width: 36rem;
+    margin-inline: 0;
+    padding: $space-lg;
+  }
+}
+
+img {
+  height: auto;
+}
+
+pre {
+  max-width: 100%;
+  min-width: 0;
+  margin-top: $space-md;
+  padding: $space-md;
+  overflow-x: auto;
+  border: 1px solid $color-border;
+  border-radius: $radius;
+  background: $color-surface;
+  box-shadow: $shadow-card;
+  color: $color-ink;
+}
+
+main iframe {
+  display: block;
+  width: 100%;
+  max-width: 40rem;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  margin-top: $space-md;
+}
+
+main form {
+  max-width: 40rem;
+  padding: $space-lg;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  background: $color-surface;
+  box-shadow: $shadow-card;
+  color: $color-ink;
+}
+
+fieldset {
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+legend {
+  padding-inline: $space-xs;
+  font-weight: $font-weight-bold;
+}
+
+label {
+  font-weight: $font-weight-bold;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  margin-right: $space-xs;
+  accent-color: $color-brand;
+
+  &:hover {
+    accent-color: $color-brand-dark;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+input:not([type="checkbox"]):not([type="radio"]),
+textarea,
+select {
+  display: block;
+  width: 100%;
+  max-width: 32rem;
+  margin-top: $space-2xs;
+  padding: $space-sm $space-md;
+  border: 1px solid $color-line;
+  border-radius: $radius;
+  background: $color-surface;
+  color: $color-ink;
+
+  &:hover {
+    border-color: $color-brand;
+  }
+
+  &:user-invalid {
+    border-color: $color-invalid;
+    background-color: $color-invalid-bg;
+  }
+
+  &:valid {
+    border-color: $color-valid;
+    background-color: $color-valid-bg;
+  }
+
+  &:focus-visible {
+    border-color: $color-brand;
+    @include focus-ring;
+  }
+}
+
+textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+form p + p,
+form button {
+  margin-top: $space-md;
+}

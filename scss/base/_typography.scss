@@ -1,0 +1,42 @@
+@use "../abstracts" as *;
+
+h1,
+h2,
+h3 {
+  font-weight: $font-weight-bold;
+  line-height: $line-height-heading;
+}
+
+h1 {
+  font-size: $font-size-h1;
+  margin-bottom: $space-md;
+
+  @include respond-to("tablet") {
+    font-size: $font-size-h1-desktop;
+  }
+}
+
+h2 {
+  font-size: $font-size-h2;
+  margin-bottom: $space-sm;
+}
+
+h3 {
+  font-size: $font-size-h3;
+  margin-bottom: $space-sm;
+}
+
+:where(h1, h2, h3) + :where(h2, h3),
+:where(p, figure, ul, ol) + :where(h2, h3) {
+  margin-top: $space-lg;
+}
+
+figcaption {
+  margin-top: $space-xs;
+  color: $color-muted-on-grid;
+  font-size: $font-size-sm;
+}
+
+main article figcaption {
+  color: $color-muted;
+}

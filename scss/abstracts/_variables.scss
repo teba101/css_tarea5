@@ -1,0 +1,64 @@
+@use "sass:color";
+
+// Breakpoints mobile first (min-width).
+$breakpoints: (
+  "tablet": 768px,
+  "desktop": 1440px,
+);
+
+// Color. $color-brand coincide con el theme-color del HTML.
+$color-brand: #1e7bbf;
+$color-brand-dark: #145a8c;
+$color-link: #145a8c;
+$color-link-hover: #0f4f7c;
+$color-ink: #172033;
+$color-muted: #5c6778;
+$color-canvas: #dce5ef;
+$color-grid: #000000;
+$color-grid-line: #8b939e;
+$color-on-grid: #f7f9fc;
+$color-link-on-grid: #9ecff2;
+$color-muted-on-grid: #d5deea;
+$color-surface: #ffffff;
+$color-surface-alt: #f3f7fb;
+$color-footer: #c9d5e2;
+$color-line: #d5deea;
+$color-border: #e2e8f0;
+$color-on-brand: #ffffff;
+$color-hero-start: color.mix($color-surface, $color-brand, 94%);
+$color-hero-end: color.mix($color-canvas, $color-brand, 78%);
+$color-valid: #2f6f4e;
+$color-valid-bg: #f3faf6;
+$color-invalid: #9b3d3d;
+$color-invalid-bg: #fdf5f5;
+
+// Tipografía.
+$font-family-base: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$font-size-sm: 0.875rem;
+$font-size-base: 1rem;
+$font-size-lg: 1.125rem;
+$font-size-h3: 1.25rem;
+$font-size-h2: 1.5rem;
+$font-size-h1: 1.75rem;
+$font-size-h1-desktop: 2.25rem;
+$font-weight-regular: 400;
+$font-weight-bold: 700;
+$line-height-body: 1.5;
+$line-height-heading: 1.2;
+
+// Espaciado.
+$space-2xs: 0.25rem;
+$space-xs: 0.5rem;
+$space-sm: 0.75rem;
+$space-md: 1rem;
+$space-lg: 1.5rem;
+$space-xl: 2rem;
+$space-2xl: 3rem;
+
+// Layout.
+$content-max: 70rem;
+$radius: 0.5rem;
+$radius-lg: 1rem;
+$tap-target: 2.75rem;
+$grid-size: 2.5rem;
+$shadow-card: 0 1px 2px rgba(23, 32, 51, 0.05), 0 8px 24px rgba(23, 32, 51, 0.06);
