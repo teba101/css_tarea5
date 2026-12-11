@@ -9,4 +9,4 @@ __pycache__/
 
 # Archivos del sistema operativo
 .DS_Store
-Thumbs.db
+Thumbs.db.vscode/
