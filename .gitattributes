@@ -1,0 +1,2 @@
+*.scss linguist-language=Sass linguist-detectable=true
+*.py linguist-detectable=false
